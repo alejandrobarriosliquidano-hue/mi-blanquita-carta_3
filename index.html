@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hola, tú.</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family: Georgia, serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+/* INTRO */
+.intro{
+    position:absolute;
+    font-size:2.5em;
+    letter-spacing:4px;
+    opacity:0;
+    animation:fadeIntro 4s forwards;
+}
+
+@keyframes fadeIntro{
+    0%{opacity:0;}
+    30%{opacity:1;}
+    70%{opacity:1;}
+    100%{opacity:0;}
+}
+
+/* ESCENA PRINCIPAL */
+.scene{
+    display:none;
+    perspective:1800px;
+}
+
+/* SOBRE */
+.envelope{
+    position:relative;
+    width:380px;
+    height:250px;
+    background:#111;
+    transform-style:preserve-3d;
+    transition:transform 1.3s ease;
+    cursor:pointer;
+    box-shadow:0 0 80px rgba(255,255,255,0.05);
+    border-radius:6px;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#1a1a1a;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin:top;
+    transition:transform 1.3s ease;
+}
+
+.letter{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#0b0b0b;
+    top:0;
+    left:0;
+    padding:30px;
+    box-sizing:border-box;
+    transform:translateY(100%);
+    transition:transform 1.3s ease;
+    overflow:auto;
+    border-radius:6px;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+.envelope.open .letter{
+    transform:translateY(0);
+}
+
+h1{
+    text-align:center;
+    letter-spacing:4px;
+}
+
+#text{
+    white-space:pre-line;
+    line-height:1.9em;
+    font-size:1.05em;
+    margin-top:10px;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 25px;
+    background:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">Hola, tú.</div>
+
+<div class="scene">
+<div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter">
+        <h1>Hola, tú.</h1>
+        <div id="text"></div>
+        <button id="musicBtn">🎵 Escuchar lo inevitable</button>
+    </div>
+</div>
+</div>
+
+<script>
+// Mostrar escena después de intro
+setTimeout(() => {
+    document.querySelector(".intro").style.display = "none";
+    document.querySelector(".scene").style.display = "block";
+}, 4500);
+
+const message = `Naomi...
+
+Desde el momento en que apareciste,
+algo cambió.
+
+No fue inmediato.
+Fue silencioso.
+Como si el universo hubiera susurrado tu nombre.
+
+Entre millones de personas,
+mi mente insiste en volver a ti.
+
+No es casualidad.
+No es suerte.
+
+Es inevitable.
+
+Y aunque el mundo avance,
+aunque la distancia exista,
+yo sigo aquí.
+
+Pensándote.
+
+Eligiéndote.
+
+Siempre tú.`;
+
+let i = 0;
+let started = false;
+
+const music = new Audio("iwannabeyours.mp3");
+music.loop = true;
+music.volume = 0.9;
+
+function openEnvelope(){
+    document.querySelector(".envelope").classList.add("open");
+    if(!started){
+        started = true;
+        typeWriter();
+    }
+}
+
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 25);
+    }
+}
+
+document.getElementById("musicBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    music.play();
+});
+</script>
+
+</body>
+</html>
